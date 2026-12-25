@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PIXEL BAR: บาร์เทนเดอร์ราตรี</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0f0a1a;
+      --bg-wall: #1a112b;
+      --wood-top: #5e3824;
+      --wood-front: #3b2013;
+      --neon-pink: #ff6bd6;
+      --neon-cyan: #5ce1e6;
+      --neon-amber: #ffca63;
+      --glass-border: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-deep);
+      color: #fdf7ff;
+      font-family: 'Prompt', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-pixel {
+      font-family: 'Playfair Display', 'Prompt', serif;
+      letter-spacing: 0.04em;
+    }
+
+    .pixelated {
+      image-rendering: auto;
+    }
+
+    /* Smooth Velvet Night Lounge Background */
+    .bar-bg {
+      background-color: #0f0a1a;
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(255, 107, 214, 0.18), transparent 42%),
+        radial-gradient(circle at 82% 25%, rgba(92, 225, 230, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(255, 190, 99, 0.10), transparent 50%),
+        linear-gradient(180deg, #160d26 0%, #0e0918 100%);
+      background-attachment: fixed;
+    }
+
+    /* Glassmorphism Lounge Panel */
+    .pixel-panel {
+      background: rgba(24, 16, 40, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      border-radius: 22px;
+    }
+
+    /* Smooth Pill/Rounded Button */
+    .pixel-btn {
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      border-radius: 9999px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      cursor: pointer;
+    }
+
+    .pixel-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    .pixel-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .pixel-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      filter: grayscale(0.35);
+    }
+
+    /* Soft Neon Glow */
+    .neon-pink {
+      color: #fff0fb;
+      text-shadow:
+        0 0 12px rgba(255, 107, 214, 0.75),
+        0 0 32px rgba(255, 107, 214, 0.45);
+    }
+
+    .neon-cyan {
+      color: #e8feff;
+      text-shadow:
+        0 0 10px rgba(92, 225, 230, 0.75),
+        0 0 24px rgba(92, 225, 230, 0.45);
+    }
+
+    .neon-sign-box {
+      border: 1px solid rgba(92, 225, 230, 0.55);
+      border-radius: 9999px;
+      box-shadow:
+        0 0 18px rgba(92, 225, 230, 0.28),
+        inset 0 0 12px rgba(92, 225, 230, 0.18);
+      animation: neonFlicker 5s infinite;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-deep);
+      color: #fdf7ff;
+      font-family: 'Chakra Petch', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-pixel {
+      font-family: 'Silkscreen', 'Chakra Petch', monospace;
+    }
+
+    .pixelated {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Brick wall background */
+    .bar-bg {
+      background-color: #1a102b;
+      background-image:
+        linear-gradient(335deg, #24163d 23px, transparent 23px),
+        linear-gradient(155deg, #24163d 23px, transparent 23px),
+        linear-gradient(335deg, #24163d 23px, transparent 23px),
+        linear-gradient(155deg, #24163d 23px, transparent 23px);
+      background-size: 58px 58px;
+      background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+    }
+
+    /* Retro beveled pixel panel */
+    .pixel-panel {
+      background: rgba(20, 12, 36, 0.92);
+      border: 3px solid #4d3573;
+      box-shadow:
+        0 -3px 0 0 #7b5ba6 inset,
+        0 3px 0 0 #0c0617 inset,
+        -3px 0 0 0 #31204c inset,
+        3px 0 0 0 #5b4085 inset,
+        0 6px 0 0 rgba(0, 0, 0, 0.45);
+      border-radius: 6px;
+    }
+
+    /* Retro pixel button */
+    .pixel-btn {
+      position: relative;
+      border: 3px solid #0d0718;
+      box-shadow:
+        0 -4px 0 0 rgba(0, 0, 0, 0.35) inset,
+        0 4px 0 0 rgba(255, 255, 255, 0.25) inset,
+        0 5px 0 0 rgba(0, 0, 0, 0.45);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.1s ease;
+      cursor: pointer;
+    }
+
+    .pixel-btn:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+
+    .pixel-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow:
+        0 -2px 0 0 rgba(0, 0, 0, 0.35) inset,
+        0 2px 0 0 rgba(255, 255, 255, 0.2) inset,
+        0 2px 0 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .pixel-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    /* Neon text glow */
+    .neon-pink {
+      color: #ffe3f9;
+      text-shadow:
+        0 0 6px #ff4fd8,
+        0 0 14px #ff4fd8,
+        0 0 28px #b81d9a,
+        3px 3px 0 #3a0b31;
+    }
+
+    .neon-cyan {
+      color: #e0feff;
+      text-shadow:
+        0 0 6px #2cf6ff,
+        0 0 14px #2cf6ff,
+        2px 2px 0 #09353a;
+    }
+
+    .neon-sign-box {
+      border: 3px solid #2cf6ff;
+      box-shadow:
+        0 0 10px rgba(44, 246, 255, 0.7),
+        inset 0 0 10px rgba(44, 246, 255, 0.35);
+      animation: neonFlicker 4.5s infinite;
+    }
+
+    @keyframes neonFlicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+      }
+      20%, 24%, 55% {
+        opacity: 0.78;
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes shakeHard {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-8px, -4px) rotate(-9deg); }
+      30% { transform: translate(8px, 3px) rotate(9deg); }
+      45% { transform: translate(-7px, 4px) rotate(-7deg); }
+      60% { transform: translate(7px, -4px) rotate(7deg); }
+      75% { transform: translate(-4px, 2px) rotate(-4deg); }
+      90% { transform: translate(4px, -2px) rotate(4deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    .shaking {
+      animation: shakeHard 0.55s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .pop-in {
+      animation: popIn 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    /* Ambient bokeh particle */
+    .dust {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 224, 255, 0.55), transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(1px);
+      animation: driftUp linear infinite;
+    }
+
+    @keyframes driftUp {
+      0% { transform: translateY(105vh) translateX(0); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+    }
+
+    /* Custom pixel scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #140c24;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #5b4085;
+      border: 2px solid #140c24;
+    }
+
+    /* Smooth Dark Walnut Wood Counter */
+    .wood-counter {
+      background: linear-gradient(180deg, #6e4128 0%, #4d2c1b 30%, #2f1a10 100%);
+      border-top: 1px solid rgba(255, 212, 168, 0.35);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Smooth Shelf Bar */
+    .wood-shelf {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+    }
+
+    /* Blinking cursor for typewriter dialogue */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .blink-cursor {
+      animation: blinkCursor 0.8s steps(1) infinite;
+    }
+
+    /* Smooth fade transition for story scenes */
+    @keyframes sceneFadeIn {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .scene-fade {
+      animation: sceneFadeIn 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bar-bg relative min-h-screen flex flex-col">
+
+  <!-- Ambient floating dust particles container -->
+  <div id="dust-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- ========================================================= -->
+  <!-- TITLE / START SCREEN (หน้าเข้าเกม) -->
+  <!-- ========================================================= -->
+  <section id="title-screen" class="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 py-8 text-center">
+    <!-- Top Sound Button -->
+    <div class="fixed top-4 right-4 z-30">
+      <button id="title-sound-btn" class="pixel-btn bg-[#352059] text-white px-3 py-2 rounded font-bold text-sm flex items-center gap-2" title="เปิด/ปิดเสียง">
+        <span class="sound-icon">🔊</span>
+        <span class="hidden sm:inline sound-label">เสียง: เปิด</span>
+      </button>
+    </div>
+
+    <!-- Glowing Neon Sign -->
+    <div class="neon-sign-box px-4 py-1.5 rounded bg-[#0d1c29]/80 mb-5">
+      <span class="font-pixel text-xs sm:text-sm neon-cyan tracking-widest">OPEN • 24H MIDNIGHT</span>
+    </div>
+
+    <!-- Main Title -->
+    <h1 class="font-pixel text-4xl sm:text-6xl font-bold neon-pink leading-tight tracking-wider mb-2">
+      PIXEL BAR
+    </h1>
+    <h2 class="text-xl sm:text-3xl font-bold text-[#ffdf7e] tracking-wide mb-6 drop-shadow-[2px_2px_0_#3b1c0a]">
+      บาร์เทนเดอร์ราตรี
+    </h2>
+
+    <!-- Floating Animated Pixel Cocktail Canvas -->
+    <div class="relative mb-7 animate-float">
+      <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl bg-[#160b29]/75 border-4 border-[#5b4085] flex items-center justify-center shadow-[0_0_30px_rgba(255,79,216,0.3)]">
+        <canvas id="title-glass-canvas" width="128" height="128" class="pixelated w-32 h-32 sm:w-40 sm:h-40"></canvas>
+      </div>
+      <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-[#ff4fd8] text-[#140c24] font-bold text-xs px-3 py-0.5 rounded border-2 border-[#140c24] whitespace-nowrap">
+        ชงได้ไม่ซ้ำกัน!
+      </div>
+    </div>
+
+    <!-- Subtitle -->
+    <p class="max-w-md text-sm sm:text-base text-[#d9c8f5] mb-8 leading-relaxed">
+      สวมบทบาร์เทนเดอร์ประจำร้านพิกเซลยามค่ำคืน<br/>
+      ผสมส่วนผสมตามใจลูกค้า หรือสร้างสูตรลับเฉพาะตัวของคุณเอง!
+    </p>
+
+    <!-- Main Action Buttons -->
+    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full max-w-md justify-center">
+      <button id="btn-start-game" class="pixel-btn bg-gradient-to-b from-[#ff5fe0] to-[#c926a6] text-white font-bold text-lg sm:text-xl px-8 py-3.5 rounded-lg w-full sm:w-auto">
+        ▶ เริ่มเกม
+      </button>
+      <button id="btn-open-recipes-title" class="pixel-btn bg-gradient-to-b from-[#34d1df] to-[#1a8a9c] text-[#081b21] font-bold text-base sm:text-lg px-6 py-3.5 rounded-lg w-full sm:w-auto">
+        📖 สมุดสูตร (<span class="recipe-count">0</span>)
+      </button>
+    </div>
+
+    <button id="btn-how-to-play" class="mt-4 pixel-btn bg-[#2f1d4e] text-[#e6d6ff] font-semibold text-sm px-5 py-2 rounded-lg">
+      ❓ วิธีเล่น
+    </button>
+
+    <!-- Decorative bar counter strip at bottom -->
+    <div class="w-full max-w-2xl wood-counter h-10 rounded-t-lg mt-10 flex items-center justify-around px-4">
+      <span class="text-lg">🍸</span>
+      <span class="text-xs font-pixel text-[#ffdfaa] opacity-80">CREATE • SHAKE • SERVE</span>
+      <span class="text-lg">🍹</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- INTRO STORY CUTSCENE (ฉากเนื้อเรื่องสไตล์ Visual Novel พิกเซล) -->
+  <!-- ========================================================= -->
+  <section id="story-screen" class="hidden relative z-10 flex-col items-center justify-between min-h-screen px-4 py-5 sm:py-8">
+    <!-- Top Bar: Home & Skip Buttons -->
+    <div class="w-full max-w-4xl flex items-center justify-between gap-2 z-20">
+      <button id="btn-story-home" class="pixel-btn bg-[#352059] text-[#e6d6ff] font-bold text-xs sm:text-sm px-3 py-2 rounded flex items-center gap-1.5">
+        <span>🏠</span>
+        <span class="hidden sm:inline">หน้าหลัก</span>
+      </button>
+
+      <!-- Progress Dots -->
+      <div id="story-dots" class="flex items-center gap-2 bg-[#140c24]/85 border-2 border-[#4d3573] px-3 py-1.5 rounded-full">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Skip Button (Prominent) -->
+      <button id="btn-skip-story" class="pixel-btn bg-gradient-to-b from-[#ffb703] to-[#e08e00] text-[#241300] font-bold text-xs sm:text-sm px-4 py-2 rounded flex items-center gap-1.5">
+        <span>ข้ามเนื้อเรื่อง</span>
+        <span class="font-pixel text-[10px]">SKIP ⏭</span>
+      </button>
+    </div>
+
+    <!-- Center Pixel Scene Illustration -->
+    <div class="flex-1 w-full max-w-4xl flex flex-col items-center justify-center my-4">
+      <div id="story-stage-frame" class="w-full max-w-2xl pixel-panel overflow-hidden bg-[#120921] relative scene-fade">
+        <!-- Scene Canvas -->
+        <div class="relative w-full aspect-[16/9] bg-[#0e071c] flex items-center justify-center overflow-hidden">
+          <canvas id="story-canvas" width="320" height="180" class="pixelated w-full h-full object-cover"></canvas>
+          <!-- Chapter Badge -->
+          <div id="story-chapter" class="absolute top-3 left-3 bg-[#140c24]/90 border-2 border-[#ff4fd8] px-3 py-1 rounded text-xs font-pixel text-[#ff9fe8]">
+            CH.1 • MIDNIGHT
+          </div>
+          <!-- Subtle Vignette -->
+          <div class="absolute inset-0 pointer-events-none shadow-[inset_0_0_40px_rgba(0,0,0,0.65)]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Visual Novel Dialogue Box -->
+    <div class="w-full max-w-3xl z-20">
+      <div id="story-dialogue-box" class="pixel-panel p-4 sm:p-5 bg-[#190e2e]/95 cursor-pointer relative hover:border-[#7b5ba6] transition-colors">
+        <!-- Speaker Nameplate -->
+        <div class="absolute -top-4 left-4 bg-gradient-to-r from-[#ff4fd8] to-[#b81d9a] text-white font-bold text-xs sm:text-sm px-3.5 py-1 rounded border-2 border-[#140c24] shadow-[0_3px_0_rgba(0,0,0,0.5)]">
+          <span id="story-speaker">ผู้บรรยาย</span>
+        </div>
+
+        <p id="story-text" class="text-sm sm:text-lg text-[#fdf7ff] leading-relaxed min-h-[64px] sm:min-h-[76px] pt-2 pr-2">
+          <!-- Typewriter text -->
+        </p>
+
+        <div class="flex items-center justify-between mt-3 pt-2 border-t border-[#3b265c]">
+          <span class="text-[11px] sm:text-xs text-[#b9a0e3]">
+            คลิกกล่องข้อความหรือกดปุ่มเพื่ออ่านต่อ <span class="blink-cursor text-[#2cf6ff]">▼</span>
+          </span>
+          <button id="btn-story-next" class="pixel-btn bg-gradient-to-b from-[#34d1df] to-[#1a8a9c] text-[#081b21] font-bold text-xs sm:text-sm px-5 py-2 rounded">
+            ถัดไป ➜
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- GAMEPLAY SCREEN (หน้าเล่นเกม) -->
+  <!-- ========================================================= -->
+  <section id="game-screen" class="hidden relative z-10 flex-col min-h-screen">
+    <!-- Top Navigation Bar -->
+    <header class="w-full bg-[#130a24]/95 border-b-4 border-[#3c2661] px-3 py-2.5 sm:px-5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Back to Home Button (Required) -->
+        <button id="btn-back-home" class="pixel-btn bg-[#ff5a79] text-white font-bold text-xs sm:text-sm px-3 py-2 rounded flex items-center gap-1.5">
+          <span>🏠</span>
+          <span>กลับหน้าหลัก</span>
+        </button>
+        <div class="hidden md:flex items-center gap-2 pl-2 border-l-2 border-[#3c2661]">
+          <span class="font-pixel text-sm neon-pink">PIXEL BAR</span>
+        </div>
+      </div>
+
+      <!-- Status Stats -->
+      <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold">
+        <div class="bg-[#23143d] border-2 border-[#5c408a] px-2.5 py-1.5 rounded flex items-center gap-1.5">
+          <span>🌙</span>
+          <span>คืนที่ <span id="stat-day" class="text-[#2cf6ff]">1</span></span>
+        </div>
+        <div class="bg-[#23143d] border-2 border-[#5c408a] px-2.5 py-1.5 rounded flex items-center gap-1.5">
+          <span>👤</span>
+          <span><span id="stat-served" class="text-[#ff9fe8]">0</span> คน</span>
+        </div>
+        <div class="bg-[#23143d] border-2 border-[#ffbe3b] px-2.5 py-1.5 rounded flex items-center gap-1.5">
+          <span>🪙</span>
+          <span id="stat-coins" class="text-[#ffdf6b]">0</span>
+        </div>
+        <button id="btn-open-recipes-game" class="pixel-btn bg-[#299eb0] text-white px-2.5 py-1.5 rounded text-xs sm:text-sm flex items-center gap-1" title="สมุดสูตร">
+          <span>📖</span>
+          <span class="hidden sm:inline">สูตร</span>
+          (<span class="recipe-count">0</span>)
+        </button>
+        <button id="game-sound-btn" class="pixel-btn bg-[#352059] text-white px-2.5 py-1.5 rounded text-xs sm:text-sm" title="เปิด/ปิดเสียง">
+          <span class="sound-icon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Game Layout -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-3 py-3 sm:px-5 sm:py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- LEFT/TOP STAGE: Customer + Bar Counter + Glass (7 cols on lg) -->
+      <div class="lg:col-span-7 flex flex-col gap-3">
+
+        <!-- Bar Scene Card -->
+        <div class="pixel-panel overflow-hidden relative">
+          <!-- Upper Wall + Neon Sign -->
+          <div class="relative bg-gradient-to-b from-[#1e1036] via-[#2a1747] to-[#1e1133] pt-3 pb-2 px-4 flex flex-col items-center">
+            <!-- Decorative shelf silhouette behind customer -->
+            <div class="w-full flex justify-between items-center mb-2 opacity-80">
+              <div class="neon-sign-box px-2.5 py-0.5 rounded bg-[#0c1d2b]/80">
+                <span class="font-pixel text-[10px] sm:text-xs neon-cyan">OPEN BAR</span>
+              </div>
+              <div class="text-[11px] sm:text-xs bg-[#140c24]/80 border border-[#5b4085] px-2.5 py-0.5 rounded text-[#ffdf7e]">
+                ⭐ ชื่อเสียง: <span id="stat-rep">มือใหม่</span>
+              </div>
+            </div>
+
+            <!-- Customer & Speech Bubble -->
+            <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-3 min-h-[145px] py-1">
+              <!-- Customer Portrait -->
+              <div class="relative flex-shrink-0 flex flex-col items-center">
+                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-[#ff9fe8]/80 bg-white shadow-[0_8px_22px_rgba(0,0,0,0.45)] flex items-center justify-center">
+                  <img id="customer-img" src="" alt="ตัวละครลูกค้า" class="w-full h-full object-contain object-bottom hidden" />
+                  <canvas id="customer-canvas" width="96" height="96" class="pixelated w-full h-full"></canvas>
+                </div>
+                <div id="customer-name-tag" class="text-center text-[11px] font-bold bg-[#140c24]/95 border border-[#6a4d9c] px-2.5 py-0.5 rounded-full -mt-2.5 relative z-10 text-[#ffccf3]">
+                  คุณมีนา
+                </div>
+              </div>
+
+              <!-- Speech Bubble -->
+              <div class="relative bg-[#fff9f0] text-[#22143a] border-4 border-[#140c24] rounded-xl p-3 sm:p-4 max-w-sm w-full shadow-[0_5px_0_rgba(0,0,0,0.4)]">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span id="customer-mood" class="text-xs font-bold px-2 py-0.5 rounded bg-[#f1e4ff] text-[#5c2c96]">อารมณ์ดี</span>
+                  <span id="order-tag" class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#ffe8b3] text-[#7a4b00]">ออเดอร์</span>
+                </div>
+                <p id="customer-dialogue" class="text-sm sm:text-base font-bold leading-snug">
+                  "สวัสดีจ้า! คืนนี้ขออะไรหวานๆ สดชื่นๆ ดื่มแล้วใจฟูหน่อยนะ"
+                </p>
+                <div id="customer-hints" class="flex flex-wrap gap-1.5 mt-2">
+                  <!-- Flavor tags injected by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wooden Bar Counter + Mixing Glass -->
+          <div class="wood-counter relative px-4 pt-3 pb-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <!-- Glass & Pour Area -->
+            <div class="flex flex-col items-center relative mx-auto sm:mx-0">
+              <div id="glass-wrapper" class="relative w-36 h-40 flex items-end justify-center">
+                <!-- Animated Pour Stream -->
+                <div id="pour-stream" class="hidden absolute top-0 left-1/2 -translate-x-1/2 w-2.5 h-24 rounded-b z-10 opacity-90"></div>
+                <canvas id="glass-canvas" width="128" height="140" class="pixelated w-32 h-36 z-20 drop-shadow-[0_6px_0_rgba(0,0,0,0.5)]"></canvas>
+              </div>
+              <!-- Slot indicators (max 5 ingredients) -->
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="text-[11px] font-bold text-[#ffdfaa]">ส่วนผสม:</span>
+                <div id="slot-dots" class="flex gap-1">
+                  <!-- 5 dots rendered by JS -->
+                </div>
+                <span id="slot-count" class="text-[11px] font-bold text-white ml-0.5">0/5</span>
+              </div>
+            </div>
+
+            <!-- Live Drink Info & Action Buttons -->
+            <div class="flex-1 w-full bg-[#1a0f2e]/90 border-2 border-[#6b4d99] rounded-lg p-3 flex flex-col gap-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-[11px] text-[#b9a0e3]">เครื่องดื่มของคุณ</div>
+                  <div id="current-drink-name" class="text-base sm:text-lg font-bold text-[#ffdf6b] leading-tight">
+                    แก้วเปล่า...
+                  </div>
+                </div>
+                <span id="shake-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#362159] text-[#c7b2ed] border border-[#5f4391]">
+                  ยังไม่เขย่า
+                </span>
+              </div>
+
+              <!-- Current Ingredients Chips -->
+              <div id="current-ingredients-list" class="flex flex-wrap gap-1 min-h-[26px]">
+                <span class="text-xs text-[#8f78b8]">คลิกเลือกส่วนผสมด้านล่าง/ด้านขวาเพื่อเทลงแก้ว</span>
+              </div>
+
+              <!-- Flavor Profile Mini Bars -->
+              <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] font-bold pt-1 border-t border-[#3b265c]">
+                <div>
+                  <div class="flex justify-between"><span>หวาน</span><span id="val-sweet">0</span></div>
+                  <div class="h-2 bg-[#0e071c] rounded overflow-hidden"><div id="bar-sweet" class="h-full bg-[#ff66c4] transition-all duration-300" style="width:0%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between"><span>เปรี้ยว</span><span id="val-sour">0</span></div>
+                  <div class="h-2 bg-[#0e071c] rounded overflow-hidden"><div id="bar-sour" class="h-full bg-[#ffe64d] transition-all duration-300" style="width:0%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between"><span>ขม/เข้ม</span><span id="val-bitter">0</span></div>
+                  <div class="h-2 bg-[#0e071c] rounded overflow-hidden"><div id="bar-bitter" class="h-full bg-[#c77dff] transition-all duration-300" style="width:0%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between"><span>สดชื่น</span><span id="val-fresh">0</span></div>
+                  <div class="h-2 bg-[#0e071c] rounded overflow-hidden"><div id="bar-fresh" class="h-full bg-[#2cf6ff] transition-all duration-300" style="width:0%"></div></div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <button id="btn-dump" class="pixel-btn bg-[#523966] text-[#f4e8ff] font-bold text-xs sm:text-sm py-2 rounded" disabled>
+                  🗑️ เททิ้ง
+                </button>
+                <button id="btn-shake" class="pixel-btn bg-[#ffb703] text-[#241300] font-bold text-xs sm:text-sm py-2 rounded" disabled>
+                  🫨 เขย่า!
+                </button>
+                <button id="btn-serve" class="pixel-btn bg-[#2ecc71] text-[#052412] font-bold text-xs sm:text-sm py-2 rounded" disabled>
+                  🛎️ เสิร์ฟ
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT/BOTTOM: Ingredients Shelves (5 cols on lg) -->
+      <div class="lg:col-span-5 flex flex-col gap-3">
+        <div class="pixel-panel p-3 sm:p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-base sm:text-lg text-[#ffdf7e] flex items-center gap-2">
+              <span>🍾</span> ชั้นวางส่วนผสม
+            </h3>
+            <span class="text-xs text-[#cbb5f0]">เลือกได้สูงสุด 5 อย่าง</span>
+          </div>
+
+          <!-- Category 1: Base Spirits -->
+          <div class="mb-3">
+            <div class="text-xs font-bold text-[#ff9fe8] mb-1.5 flex items-center gap-1">
+              <span>▪</span> เบสเครื่องดื่ม (Base)
+            </div>
+            <div id="shelf-base" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2 wood-shelf p-2 rounded"></div>
+          </div>
+
+          <!-- Category 2: Mixers / Syrups -->
+          <div class="mb-3">
+            <div class="text-xs font-bold text-[#2cf6ff] mb-1.5 flex items-center gap-1">
+              <span>▪</span> มิกเซอร์ & ไซรัป (Mixers)
+            </div>
+            <div id="shelf-mixer" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2 wood-shelf p-2 rounded"></div>
+          </div>
+
+          <!-- Category 3: Add-ons / Garnish -->
+          <div>
+            <div class="text-xs font-bold text-[#9bf6ff] mb-1.5 flex items-center gap-1">
+              <span>▪</span> ท็อปปิ้ง & น้ำแข็ง (Add-ons)
+            </div>
+            <div id="shelf-addon" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2 wood-shelf p-2 rounded"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: SERVE RESULT (ผลลัพธ์หลังเสิร์ฟ) -->
+  <!-- ========================================================= -->
+  <div id="result-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="pixel-panel max-w-md w-full p-5 text-center pop-in relative">
+      <div id="result-new-badge" class="hidden absolute -top-3 left-1/2 -translate-x-1/2 bg-[#ff4fd8] text-[#140c24] font-bold text-xs px-3 py-0.5 rounded border-2 border-[#140c24]">
+        ✨ ค้นพบสูตรใหม่!
+      </div>
+      <h3 id="result-title" class="text-xl sm:text-2xl font-bold text-[#ffdf6b] mt-1 mb-2">ยอดเยี่ยม!</h3>
+      <div class="flex justify-center my-2">
+        <div class="w-28 h-28 bg-[#120921] border-2 border-[#6b4d99] rounded-xl flex items-center justify-center">
+          <canvas id="result-glass-canvas" width="96" height="104" class="pixelated w-24 h-24"></canvas>
+        </div>
+      </div>
+      <div id="result-drink-name" class="text-lg font-bold text-[#2cf6ff] mb-1"></div>
+      <p id="result-dialogue" class="text-sm text-[#e8dcff] bg-[#24153d] border border-[#4f3678] rounded p-2.5 mb-3"></p>
+      <div class="flex justify-center gap-4 text-sm font-bold mb-4">
+        <div class="bg-[#1b102e] px-3 py-1.5 rounded border border-[#ffbe3b]">
+          ได้รับ: <span id="result-coins" class="text-[#ffdf6b]">+40</span> 🪙
+        </div>
+        <div class="bg-[#1b102e] px-3 py-1.5 rounded border border-[#2cf6ff]">
+          ความเข้ากัน: <span id="result-score" class="text-[#2cf6ff]">92%</span>
+        </div>
+      </div>
+      <button id="btn-next-customer" class="pixel-btn bg-gradient-to-b from-[#ff5fe0] to-[#c926a6] text-white font-bold px-6 py-2.5 rounded-lg w-full">
+        รับลูกค้าคนต่อไป ➜
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: RECIPE BOOK (สมุดสูตรที่ค้นพบ) -->
+  <!-- ========================================================= -->
+  <div id="recipe-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="pixel-panel max-w-2xl w-full max-h-[85vh] flex flex-col pop-in overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b-2 border-[#4d3573] bg-[#1a0f2e]">
+        <h3 class="text-lg sm:text-xl font-bold text-[#ffdf7e] flex items-center gap-2">
+          <span>📖</span> สมุดสูตรเครื่องดื่มที่ค้นพบ (<span class="recipe-count">0</span>)
+        </h3>
+        <button id="btn-close-recipes" class="pixel-btn bg-[#ff5a79] text-white font-bold px-3 py-1 rounded text-sm">
+          ✕ ปิด
+        </button>
+      </div>
+      <div id="recipe-list" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
+        <!-- Recipe cards injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: HOW TO PLAY (วิธีเล่น) -->
+  <!-- ========================================================= -->
+  <div id="howto-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="pixel-panel max-w-md w-full p-5 pop-in">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xl font-bold text-[#2cf6ff]">❓ วิธีเล่น</h3>
+        <button id="btn-close-howto" class="pixel-btn bg-[#ff5a79] text-white font-bold px-3 py-1 rounded text-sm">✕</button>
+      </div>
+      <ul class="space-y-2.5 text-sm text-[#e8dcff] leading-relaxed">
+        <li>1️⃣ <b>อ่านความต้องการของลูกค้า</b> ดูว่าลูกค้าอยากได้รสชาติหรือสีแบบไหน</li>
+        <li>2️⃣ <b>คลิกเลือกส่วนผสม</b> จากชั้นวางใส่ลงแก้วได้สูงสุด 5 อย่าง สีในแก้วจะเปลี่ยนตามจริง!</li>
+        <li>3️⃣ <b>กด "เขย่า!"</b> เพื่อผสมสีให้เนียนและเกิดฟองนุ่มๆ สวยงาม</li>
+        <li>4️⃣ <b>กด "เสิร์ฟ"</b> เพื่อรับเหรียญและบันทึกสูตรเฉพาะตัวของคุณลง <b>สมุดสูตร</b></li>
+        <li>✨ ทุกชุดส่วนผสมจะได้ <b>ชื่อเครื่องดื่ม สี และรสชาติไม่ซ้ำกัน!</b></li>
+      </ul>
+      <button id="btn-close-howto-2" class="pixel-btn bg-[#2ecc71] text-[#052412] font-bold w-full py-2 rounded mt-4">
+        เข้าใจแล้ว! ลุยเลย
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#1a0f2e] border-2 border-[#2cf6ff] text-white font-bold text-sm px-4 py-2 rounded shadow-lg"></div>
+
+  <script>
+    // ============================================================
+    // 1. AUDIO ENGINE (Web Audio API - No External Files)
+    // ============================================================
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration = 0.08, type = 'triangle', volume = 0.06) {
+      if (!soundEnabled) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    const sfx = {
+      click: () => playTone(520, 0.05, 'triangle', 0.05),
+      pour: () => {
+        playTone(300, 0.09, 'sine', 0.06);
+        setTimeout(() => playTone(420, 0.08, 'sine', 0.05), 55);
+      },
+      ice: () => {
+        playTone(1200, 0.06, 'sine', 0.05);
+        setTimeout(() => playTone(1600, 0.05, 'sine', 0.04), 45);
+      },
+      shake: () => {
+        [0, 90, 180, 270, 360].forEach((delay, idx) => {
+          setTimeout(() => playTone(220 + idx * 55, 0.06, 'square', 0.025), delay);
+        });
+      },
+      serve: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          setTimeout(() => playTone(f, 0.14, 'triangle', 0.06), idx * 75);
+        });
+      },
+      dump: () => {
+        playTone(220, 0.12, 'sawtooth', 0.04);
+        setTimeout(() => playTone(140, 0.15, 'sawtooth', 0.04), 80);
+      },
+      error: () => playTone(160, 0.15, 'sawtooth', 0.05)
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.querySelectorAll('.sound-icon').forEach(el => {
+        el.textContent = soundEnabled ? '🔊' : '🔇';
+      });
+      document.querySelectorAll('.sound-label').forEach(el => {
+        el.textContent = soundEnabled ? 'เสียง: เปิด' : 'เสียง: ปิด';
+      });
+      if (soundEnabled) sfx.click();
+    }
+
+    // ============================================================
+    // 2. GAME DATA: INGREDIENTS, CUSTOMERS & STORY SCENES
+    // ============================================================
+    const MAX_INGREDIENTS = 5;
+
+    const INGREDIENTS = [
+      // Base
+      { id: 'rum', name: 'รัมใส', icon: '🥃', cat: 'base', color: '#f5e6cc', sweet: 2, sour: 0, bitter: 4, fresh: 2 },
+      { id: 'vodka', name: 'วอดก้า', icon: '🍸', cat: 'base', color: '#d8f3ff', sweet: 0, sour: 0, bitter: 5, fresh: 3 },
+      { id: 'gin', name: 'จินสมุนไพร', icon: '🌿', cat: 'base', color: '#c4f5d2', sweet: 1, sour: 1, bitter: 4, fresh: 5 },
+      { id: 'tea', name: 'ชาดำสกัด', icon: '🫖', cat: 'base', color: '#b85c28', sweet: 2, sour: 0, bitter: 5, fresh: 1 },
+      // Mixers
+      { id: 'strawberry', name: 'ไซรัปสตรอว์ฯ', icon: '🍓', cat: 'mixer', color: '#ff3d7f', sweet: 6, sour: 2, bitter: 0, fresh: 2 },
+      { id: 'blue', name: 'บลูคูราโซ', icon: '💎', cat: 'mixer', color: '#1fb6ff', sweet: 4, sour: 1, bitter: 1, fresh: 5 },
+      { id: 'lemon', name: 'น้ำมะนาว', icon: '🍋', cat: 'mixer', color: '#ffe140', sweet: 1, sour: 6, bitter: 0, fresh: 5 },
+      { id: 'soda', name: 'โซดาซ่า', icon: '🫧', cat: 'mixer', color: '#a8f0ff', sweet: 0, sour: 0, bitter: 0, fresh: 6 },
+      // Add-ons
+      { id: 'ice', name: 'น้ำแข็ง', icon: '🧊', cat: 'addon', color: '#e6f9ff', sweet: 0, sour: 0, bitter: 0, fresh: 4 },
+      { id: 'mint', name: 'ใบมิ้นต์', icon: '🍃', cat: 'addon', color: '#2ecc71', sweet: 0, sour: 0, bitter: 1, fresh: 5 },
+      { id: 'cherry', name: 'เชอร์รี่', icon: '🍒', cat: 'addon', color: '#ff1f4c', sweet: 3, sour: 1, bitter: 0, fresh: 1 },
+      { id: 'cream', name: 'ฟองนม', icon: '☁️', cat: 'addon', color: '#fff8fb', sweet: 4, sour: 0, bitter: 0, fresh: 1 }
+    ];
+
+    const CUSTOMERS = [
+      {
+        name: 'คุณมีนา',
+        mood: 'อารมณ์ดี',
+        dialogue: '"สวัสดีจ้า! คืนนี้ขออะไรหวานๆ สดชื่นๆ ดื่มแล้วใจฟูหน่อยนะ"',
+        hints: ['หวาน', 'สดชื่น'],
+        wants: { sweet: 5, fresh: 4 },
+        img: 'image_acf7c0.jpg',
+        skin: '#ffe0c7', hair: '#2a2224', shirt: '#2b2628', accessory: 'bow'
+      },
+      {
+        name: 'คุณธาม',
+        mood: 'เหนื่อยจากงาน',
+        dialogue: '"วันนี้เหนื่อยมาก... ขอแก้วเข้มๆ ขมปลายๆ แต่ยังสดชื่นหน่อยครับ"',
+        hints: ['ขม/เข้ม', 'สดชื่น'],
+        wants: { bitter: 4, fresh: 3 },
+        img: 'image_aca5c2.jpg',
+        skin: '#ffebe5', hair: '#231f20', shirt: '#262426', accessory: 'none'
+      },
+      {
+        name: 'คุณลิน',
+        mood: 'สายถ่ายรูป',
+        dialogue: '"อยากได้แก้วสีฟ้าสวยๆ ถ่ายรูปแล้วปัง รสเปรี้ยวหวานกำลังดีค่ะ!"',
+        hints: ['สีฟ้า', 'เปรี้ยว', 'หวาน'],
+        wants: { colorTag: 'blue', sour: 2, sweet: 3 },
+        img: 'image_acf7c0.jpg',
+        skin: '#ffebd6', hair: '#2a2224', shirt: '#2b2628', accessory: 'headphones'
+      },
+      {
+        name: 'คุณเอก',
+        mood: 'สายทดลอง',
+        dialogue: '"จัดสูตรลับของคุณมาเลย! อะไรก็ได้ที่แปลกใหม่และไม่เหมือนใคร"',
+        hints: ['สร้างสรรค์', 'สูตรใหม่'],
+        wants: { creative: true },
+        img: 'image_aca5c2.jpg',
+        skin: '#ffebe5', hair: '#231f20', shirt: '#262426', accessory: 'none'
+      }
+    ];
+
+    const STORY_SCENES = [
+      {
+        chapter: 'CH.1 • MIDNIGHT ALLEY',
+        speaker: 'ผู้บรรยาย',
+        sceneType: 'alley',
+        text: 'ท่ามกลางแสงนีออนยามค่ำคืน ในซอยเล็กๆ ที่เงียบสงบ มีร้านบาร์ลับเล็กๆ ซ่อนอยู่... ป้ายไฟเขียนว่า "PIXEL BAR"'
+      },
+      {
+        chapter: 'CH.2 • NEW BARTENDER',
+        speaker: 'บาร์เทนเดอร์ (คุณ)',
+        sceneType: 'bartender',
+        text: 'วันนี้เป็นคืนแรกที่คุณได้รับหน้าที่ดูแลเคาน์เตอร์บาร์แห่งนี้ ทุกขวดบนชั้นวางพร้อมให้คุณรังสรรค์เมนูสุดพิเศษแล้ว'
+      },
+      {
+        chapter: 'CH.3 • SECRET RECIPES',
+        speaker: 'ผู้บรรยาย',
+        sceneType: 'drink',
+        text: 'ส่วนผสมทุกอย่างที่ผสมรวมกัน จะให้สี กลิ่น ชื่อ และรสชาติที่ไม่ซ้ำกันเลย! ลองเขย่าและบันทึกสูตรลับลงสมุดสูตรของคุณ'
+      },
+      {
+        chapter: 'CH.4 • FIRST GUEST',
+        speaker: 'เสียงกระดิ่งหน้าร้าน',
+        sceneType: 'door',
+        text: 'กรุ๊งกริ๊ง... ลูกค้าคนแรกของค่ำคืนนี้เปิดประตูเข้ามาแล้ว ได้เวลาโชว์ฝีมือชงเครื่องดื่มของคุณ!'
+      }
+    ];
+
+    // ============================================================
+    // 3. STATE MANAGEMENT & LOCAL STORAGE
+    // ============================================================
+    let discoveredRecipes = [];
+    try {
+      const saved = localStorage.getItem('pixel_bar_recipes');
+      if (saved) discoveredRecipes = JSON.parse(saved);
+    } catch (e) {
+      discoveredRecipes = [];
+    }
+
+    const state = {
+      selected: [],
+      isShaken: false,
+      coins: 0,
+      served: 0,
+      day: 1,
+      currentCustomer: null,
+      discovered: discoveredRecipes
+    };
+
+    const storyState = {
+      index: 0,
+      isTyping: false,
+      fullText: '',
+      typingTimer: null
+    };
+
+    function saveRecipes() {
+      try {
+        localStorage.setItem('pixel_bar_recipes', JSON.stringify(state.discovered));
+      } catch (e) {
+        // Ignore storage errors inside restricted iframes
+      }
+      document.querySelectorAll('.recipe-count').forEach(el => {
+        el.textContent = state.discovered.length;
+      });
+    }
+
+    // ============================================================
+    // 4. UNIQUE DRINK PROFILE & COLOR BLENDING ENGINE
+    // ============================================================
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function rgbToHex(r, g, b) {
+      const toHex = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
+
+    function computeDrinkProfile(ingredients, isShaken) {
+      if (!ingredients || ingredients.length === 0) {
+        return {
+          name: 'แก้วเปล่า...',
+          color: '#5ce1e6',
+          sweet: 0, sour: 0, bitter: 0, fresh: 0,
+          hasIce: false, hasFoam: false, hasFizz: false,
+          hasLemon: false, hasMint: false, hasCherry: false,
+          signatureKey: 'empty'
+        };
+      }
+
+      let sweet = 0, sour = 0, bitter = 0, fresh = 0;
+      let r = 0, g = 0, b = 0, liquidCount = 0;
+      let hasIce = false, hasFoam = false, hasFizz = false;
+      let hasLemon = false, hasMint = false, hasCherry = false;
+
+      ingredients.forEach(item => {
+        sweet += item.sweet || 0;
+        sour += item.sour || 0;
+        bitter += item.bitter || 0;
+        fresh += item.fresh || 0;
+        if (item.cat !== 'addon') {
+          const rgb = hexToRgb(item.color);
+          r += rgb.r; g += rgb.g; b += rgb.b;
+          liquidCount++;
+        }
+        if (item.id === 'ice') hasIce = true;
+        if (item.id === 'cream') hasFoam = true;
+        if (item.id === 'soda') hasFizz = true;
+        if (item.id === 'lemon') hasLemon = true;
+        if (item.id === 'mint') hasMint = true;
+        if (item.id === 'cherry') hasCherry = true;
+      });
+
+      if (isShaken) hasFoam = true;
+
+      const avgColor = liquidCount > 0
+        ? rgbToHex(r / liquidCount, g / liquidCount, b / liquidCount)
+        : '#a8f0ff';
+
+      const sortedIds = ingredients.map(i => i.id).sort();
+      const signatureKey = `${sortedIds.join('+')}${isShaken ? '_shaken' : ''}`;
+
+      // Deterministic unique name generator based on ingredient combination
+      const prefixes = ['แสงจันทร์', 'นีออน', 'มิดไนท์', 'ประกายดาว', 'เวทมนตร์', 'สายลม', 'กำมะหยี่', 'ออโรร่า'];
+      const middles = ['ซิตรัส', 'เบอร์รี่', 'บลูมูน', 'คลาวด์', 'มิ้นต์', 'คอสโม', 'สวีท', 'รีเฟรช'];
+      const suffixes = ['ฟิซ', 'สปาร์ค', 'ดรีม', 'มิสต์', 'ค็อกเทล', 'โกลว์', 'บลิส', 'ราตรี'];
+
+      let hash = 0;
+      for (let i = 0; i < signatureKey.length; i++) {
+        hash = (hash * 31 + signatureKey.charCodeAt(i)) >>> 0;
+      }
+
+      const name = `${prefixes[hash % prefixes.length]}${middles[(hash >> 3) % middles.length]} ${suffixes[(hash >> 6) % suffixes.length]}`;
+
+      return {
+        name,
+        color: avgColor,
+        sweet: Math.min(10, sweet),
+        sour: Math.min(10, sour),
+        bitter: Math.min(10, bitter),
+        fresh: Math.min(10, fresh),
+        hasIce, hasFoam, hasFizz, hasLemon, hasMint, hasCherry,
+        signatureKey
+      };
+    }
+
+    // ============================================================
+    // 5. SMOOTH ILLUSTRATION CANVAS RENDERERS (Glass & Customer)
+    // ============================================================
+    function drawPixelGlass(canvas, ingredients, isShaken = false, frame = 0) {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const profile = computeDrinkProfile(ingredients, isShaken);
+      const liquidItems = ingredients.filter(i => i.cat !== 'addon');
+      const fillRatio = Math.min(1, liquidItems.length / 4);
+
+      const cx = w / 2;
+      const topY = h * 0.22;
+      const botY = h * 0.88;
+      const topHalf = w * 0.27;
+      const botHalf = w * 0.20;
+      const gh = botY - topY;
+
+      // Soft ambient glow behind glass
+      if (liquidItems.length > 0) {
+        const aura = ctx.createRadialGradient(cx, topY + gh * 0.55, 4, cx, topY + gh * 0.55, w * 0.42);
+        aura.addColorStop(0, profile.color + '55');
+        aura.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(cx, topY + gh * 0.55, w * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Soft elliptical shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.38)';
+      ctx.beginPath();
+      ctx.ellipse(cx, botY + 5, botHalf + 10, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Helper for smooth tapered glass silhouette
+      function traceGlassPath(inset = 0) {
+        ctx.beginPath();
+        ctx.moveTo(cx - topHalf + inset, topY + inset);
+        ctx.lineTo(cx + topHalf - inset, topY + inset);
+        ctx.lineTo(cx + botHalf - inset, botY - 8 - inset);
+        ctx.quadraticCurveTo(cx + botHalf - inset, botY - inset, cx + botHalf - 10 - inset, botY - inset);
+        ctx.lineTo(cx - botHalf + 10 + inset, botY - inset);
+        ctx.quadraticCurveTo(cx - botHalf + inset, botY - inset, cx - botHalf + inset, botY - 8 - inset);
+        ctx.closePath();
+      }
+
+      // Subtle dark glass body fill
+      traceGlassPath(0);
+      const bodyGrad = ctx.createLinearGradient(cx - topHalf, topY, cx + topHalf, topY);
+      bodyGrad.addColorStop(0, 'rgba(255,255,255,0.12)');
+      bodyGrad.addColorStop(0.5, 'rgba(255,255,255,0.03)');
+      bodyGrad.addColorStop(1, 'rgba(255,255,255,0.10)');
+      ctx.fillStyle = bodyGrad;
+      ctx.fill();
+
+      // Clip inside glass for liquid, ice, bubbles
+      ctx.save();
+      traceGlassPath(3);
+      ctx.clip();
+
+      if (liquidItems.length > 0) {
+        const totalLiquidH = Math.round((gh - 12) * Math.max(0.32, fillRatio));
+        const startY = botY - 4 - totalLiquidH;
+
+        if (isShaken || liquidItems.length === 1) {
+          const liqGrad = ctx.createLinearGradient(0, startY, 0, botY);
+          liqGrad.addColorStop(0, profile.color);
+          liqGrad.addColorStop(1, '#1a0f2e');
+          ctx.fillStyle = profile.color;
+          ctx.fillRect(0, startY, w, totalLiquidH + 8);
+          ctx.fillStyle = 'rgba(0,0,0,0.22)';
+          ctx.fillRect(0, startY + totalLiquidH * 0.55, w, totalLiquidH * 0.5);
+        } else {
+          // Smooth gradient blending between layers
+          const multiGrad = ctx.createLinearGradient(0, startY, 0, botY);
+          liquidItems.slice().reverse().forEach((item, idx) => {
+            const stop = liquidItems.length === 1 ? 0 : idx / (liquidItems.length - 1);
+            multiGrad.addColorStop(stop, item.color);
+          });
+          ctx.fillStyle = multiGrad;
+          ctx.fillRect(0, startY, w, totalLiquidH + 8);
+        }
+
+        // Translucent rounded ice cubes
+        if (profile.hasIce) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(235, 250, 255, 0.55)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+          ctx.lineWidth = 1.5;
+          ctx.translate(cx - 10, startY + 14);
+          ctx.rotate(-0.22);
+          ctx.beginPath();
+          ctx.roundRect(-9, -9, 18, 18, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.save();
+          ctx.fillStyle = 'rgba(235, 250, 255, 0.48)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+          ctx.lineWidth = 1.5;
+          ctx.translate(cx + 12, startY + 24);
+          ctx.rotate(0.28);
+          ctx.beginPath();
+          ctx.roundRect(-8, -8, 16, 16, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Creamy foam crown
+        if (profile.hasFoam) {
+          const foamGrad = ctx.createLinearGradient(0, startY - 6, 0, startY + 6);
+          foamGrad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+          foamGrad.addColorStop(1, 'rgba(255, 245, 252, 0.72)');
+          ctx.fillStyle = foamGrad;
+          ctx.beginPath();
+          ctx.ellipse(cx, startY + 1, topHalf, 7, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Smooth fizzy bubbles
+        if (profile.hasFizz) {
+          ctx.fillStyle = 'rgba(255,255,255,0.85)';
+          for (let i = 0; i < 9; i++) {
+            const bx = cx - botHalf + 10 + ((i * 13 + frame * 1.5) % (botHalf * 2 - 16));
+            const by = botY - 12 - ((i * 17 + frame * 3.2) % Math.max(12, totalLiquidH - 10));
+            const r = 1.5 + (i % 3) * 0.8;
+            ctx.beginPath();
+            ctx.arc(bx, by, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.restore();
+
+      // Garnish: Curved Lemon Wheel
+      if (profile.hasLemon) {
+        ctx.save();
+        ctx.translate(cx + topHalf - 4, topY + 2);
+        ctx.fillStyle = '#ffe140';
+        ctx.beginPath();
+        ctx.arc(0, 0, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff9c4';
+        ctx.beginPath();
+        ctx.arc(0, 0, 10.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffd11a';
+        ctx.lineWidth = 1.5;
+        for (let a = 0; a < 4; a++) {
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a * Math.PI / 4) * -10, Math.sin(a * Math.PI / 4) * -10);
+          ctx.lineTo(Math.cos(a * Math.PI / 4) * 10, Math.sin(a * Math.PI / 4) * 10);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Garnish: Organic Mint Leaves
+      if (profile.hasMint) {
+        ctx.fillStyle = '#2ecc71';
+        ctx.save();
+        ctx.translate(cx - 10, topY - 4);
+        ctx.rotate(-0.5);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 11, 5.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = '#58d68d';
+        ctx.save();
+        ctx.translate(cx + 2, topY - 7);
+        ctx.rotate(0.45);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 10, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Garnish: Glossy Cherry
+      if (profile.hasCherry) {
+        ctx.strokeStyle = '#7a3b2a';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, topY - 2);
+        ctx.quadraticCurveTo(cx + 6, topY - 18, cx + 14, topY - 20);
+        ctx.stroke();
+
+        const chGrad = ctx.createRadialGradient(cx - 3, topY - 5, 1, cx, topY - 2, 9);
+        chGrad.addColorStop(0, '#ff9eb2');
+        chGrad.addColorStop(0.35, '#ff1f4c');
+        chGrad.addColorStop(1, '#8c0d29');
+        ctx.fillStyle = chGrad;
+        ctx.beginPath();
+        ctx.arc(cx, topY - 2, 8.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Crisp glass outline & specular reflections
+      traceGlassPath(0);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Curved highlight streak on left side
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - topHalf + 8, topY + 12);
+      ctx.lineTo(cx - botHalf + 8, botY - 18);
+      ctx.stroke();
+
+      // Elliptical glass rim shine
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(cx, topY, topHalf, 4, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    function drawPixelCustomer(canvas, cust) {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Shoulders (smooth rounded)
+      ctx.fillStyle = cust.shirt;
+      ctx.beginPath();
+      ctx.ellipse(w / 2, h + 2, 34, 34, 0, Math.PI, 0, false);
+      ctx.fill();
+
+      // Back hair
+      ctx.fillStyle = cust.hair;
+      ctx.beginPath();
+      ctx.arc(w / 2, 38, 25, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Neck
+      ctx.fillStyle = cust.skin;
+      ctx.beginPath();
+      ctx.roundRect(41, 56, 14, 14, 4);
+      ctx.fill();
+
+      // Face oval
+      ctx.fillStyle = cust.skin;
+      ctx.beginPath();
+      ctx.ellipse(w / 2, 40, 20, 22, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Front bangs / hair curve
+      ctx.fillStyle = cust.hair;
+      ctx.beginPath();
+      ctx.arc(w / 2, 33, 22, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.quadraticCurveTo(w / 2, 24, w / 2 - 22, 30);
+      ctx.fill();
+
+      // Soft blush cheeks
+      ctx.fillStyle = 'rgba(255, 110, 150, 0.35)';
+      ctx.beginPath();
+      ctx.ellipse(37, 45, 5, 3, 0, 0, Math.PI * 2);
+      ctx.ellipse(59, 45, 5, 3, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Expressive round eyes
+      ctx.fillStyle = '#1f1530';
+      ctx.beginPath();
+      ctx.ellipse(40, 40, 3.2, 4.2, 0, 0, Math.PI * 2);
+      ctx.ellipse(56, 40, 3.2, 4.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(41.2, 38.5, 1.3, 0, Math.PI * 2);
+      ctx.arc(57.2, 38.5, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Gentle curved smile
+      ctx.strokeStyle = '#994242';
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(w / 2, 47, 5, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      // Smooth accessories
+      if (cust.accessory === 'glasses') {
+        ctx.strokeStyle = '#ffdf6b';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(40, 40, 6.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(56, 40, 6.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(46.5, 40);
+        ctx.lineTo(49.5, 40);
+        ctx.stroke();
+      } else if (cust.accessory === 'bow') {
+        ctx.fillStyle = '#ffdf6b';
+        ctx.beginPath();
+        ctx.ellipse(62, 18, 7, 4, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (cust.accessory === 'headphones') {
+        ctx.fillStyle = '#5ce1e6';
+        ctx.beginPath();
+        ctx.roundRect(22, 30, 7, 18, 4);
+        ctx.roundRect(67, 30, 7, 18, 4);
+        ctx.fill();
+      }
+    }
+
+    // Smooth Illustrated Story Scene Renderer (320x180)
+    function drawStoryScene(type, frame = 0) {
+      const canvas = document.getElementById('story-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Night sky gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#0d061c');
+      sky.addColorStop(0.6, '#21113d');
+      sky.addColorStop(1, '#140924');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Twinkling stars
+      ctx.fillStyle = '#fff5ff';
+      for (let i = 0; i < 18; i++) {
+        const sx = (i * 47 + 13) % w;
+        const sy = (i * 23 + 7) % 70;
+        const twinkle = (frame + i) % 6 < 4 ? 2 : 1;
+        ctx.fillRect(sx, sy, twinkle, twinkle);
+      }
+
+      if (type === 'alley') {
+        // Distant buildings
+        ctx.fillStyle = '#180c2e';
+        ctx.fillRect(0, 40, 70, 110);
+        ctx.fillRect(250, 30, 70, 120);
+        ctx.fillStyle = '#120824';
+        ctx.fillRect(70, 60, 180, 90);
+
+        // Bar shopfront
+        ctx.fillStyle = '#2d1a4a';
+        ctx.fillRect(88, 68, 144, 82);
+        // Wooden door
+        ctx.fillStyle = '#5c3317';
+        ctx.fillRect(142, 96, 36, 54);
+        ctx.fillStyle = '#ffdf6b';
+        ctx.fillRect(171, 122, 4, 4);
+        // Glowing warm window
+        ctx.fillStyle = '#ffbe3b';
+        ctx.fillRect(100, 100, 30, 26);
+        ctx.fillRect(190, 100, 30, 26);
+        ctx.fillStyle = '#ffe999';
+        ctx.fillRect(104, 104, 10, 18);
+        ctx.fillRect(194, 104, 10, 18);
+        // Neon Sign
+        ctx.fillStyle = (frame % 8 === 0) ? '#b81d9a' : '#ff4fd8';
+        ctx.fillRect(114, 76, 92, 14);
+        ctx.fillStyle = '#140c24';
+        ctx.fillRect(118, 79, 84, 8);
+        ctx.fillStyle = '#e0feff';
+        ctx.font = 'bold 8px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('PIXEL BAR', 160, 86);
+
+        // Wet alley ground & neon reflection
+        ctx.fillStyle = '#110a1f';
+        ctx.fillRect(0, 150, w, 30);
+        ctx.fillStyle = 'rgba(255, 79, 216, 0.28)';
+        ctx.fillRect(110, 154, 100, 6);
+        ctx.fillStyle = 'rgba(44, 246, 255, 0.25)';
+        ctx.fillRect(190, 162, 40, 4);
+      } else if (type === 'bartender') {
+        // Interior brick wall & shelves
+        ctx.fillStyle = '#251540';
+        ctx.fillRect(0, 0, w, 120);
+        ctx.fillStyle = '#5b331a';
+        ctx.fillRect(30, 42, 260, 6);
+        ctx.fillRect(30, 74, 260, 6);
+        // Colorful bottles on shelf
+        const bottleColors = ['#ff4fd8', '#2cf6ff', '#ffbe3b', '#4db853', '#ff3d7f', '#1fb6ff', '#e69f4c'];
+        bottleColors.forEach((col, i) => {
+          ctx.fillStyle = col;
+          ctx.fillRect(46 + i * 34, 22, 12, 20);
+          ctx.fillRect(49 + i * 34, 16, 6, 6);
+          ctx.fillStyle = bottleColors[(i + 3) % bottleColors.length];
+          ctx.fillRect(58 + i * 34, 54, 11, 20);
+          ctx.fillRect(61 + i * 34, 48, 5, 6);
+        });
+        // Bartender pixel character
+        ctx.fillStyle = '#1f162e'; // vest
+        ctx.fillRect(132, 92, 56, 40);
+        ctx.fillStyle = '#ffffff'; // shirt collar
+        ctx.fillRect(150, 92, 20, 16);
+        ctx.fillStyle = '#ff4fd8'; // bowtie
+        ctx.fillRect(154, 96, 12, 5);
+        ctx.fillStyle = '#ffdfc4'; // head
+        ctx.fillRect(140, 56, 40, 34);
+        ctx.fillStyle = '#3b2416'; // hair
+        ctx.fillRect(136, 48, 48, 14);
+        ctx.fillStyle = '#140c24'; // eyes
+        ctx.fillRect(149, 70, 5, 6);
+        ctx.fillRect(166, 70, 5, 6);
+        ctx.fillStyle = '#8f3d3d'; // smile
+        ctx.fillRect(154, 82, 12, 2);
+
+        // Wooden counter foreground
+        ctx.fillStyle = '#7c4727';
+        ctx.fillRect(0, 122, w, 12);
+        ctx.fillStyle = '#452412';
+        ctx.fillRect(0, 134, w, 46);
+      } else if (type === 'drink') {
+        // Radial neon spotlight
+        const glow = ctx.createRadialGradient(160, 90, 10, 160, 90, 110);
+        glow.addColorStop(0, 'rgba(44, 246, 255, 0.35)');
+        glow.addColorStop(0.5, 'rgba(255, 79, 216, 0.18)');
+        glow.addColorStop(1, 'rgba(13, 6, 28, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        // Counter
+        ctx.fillStyle = '#7c4727';
+        ctx.fillRect(0, 132, w, 10);
+        ctx.fillStyle = '#452412';
+        ctx.fillRect(0, 142, w, 38);
+
+        // Big glowing cocktail glass
+        const gx = 128, gy = 52, gw = 64, gh = 82;
+        ctx.fillStyle = '#1fb6ff';
+        ctx.fillRect(gx + 6, gy + 24, gw - 12, 26);
+        ctx.fillStyle = '#ff3d7f';
+        ctx.fillRect(gx + 6, gy + 50, gw - 12, 26);
+        // Foam
+        ctx.fillStyle = '#fff5fa';
+        ctx.fillRect(gx + 6, gy + 18, gw - 12, 6);
+        // Glass walls
+        ctx.fillStyle = '#f2ecff';
+        ctx.fillRect(gx, gy, 5, gh);
+        ctx.fillRect(gx + gw - 5, gy, 5, gh);
+        ctx.fillRect(gx, gy + gh - 6, gw, 6);
+        // Sparkles around glass
+        const spOffset = (frame % 4) * 2;
+        ctx.fillStyle = '#ffdf6b';
+        ctx.fillRect(102, 64 - spOffset, 6, 6);
+        ctx.fillRect(212, 78 + spOffset, 6, 6);
+        ctx.fillStyle = '#2cf6ff';
+        ctx.fillRect(114, 104 + spOffset, 5, 5);
+        ctx.fillRect(204, 48 - spOffset, 5, 5);
+      } else {
+        // 'door' - Customer silhouette entering with warm light
+        ctx.fillStyle = '#251540';
+        ctx.fillRect(0, 0, w, h);
+        // Open doorway light beam
+        ctx.fillStyle = '#ffe599';
+        ctx.fillRect(120, 26, 80, 124);
+        ctx.fillStyle = 'rgba(255, 229, 153, 0.22)';
+        ctx.beginPath();
+        ctx.moveTo(120, 150);
+        ctx.lineTo(200, 150);
+        ctx.lineTo(270, 180);
+        ctx.lineTo(50, 180);
+        ctx.closePath();
+        ctx.fill();
+        // Customer silhouette
+        ctx.fillStyle = '#1b102e';
+        ctx.fillRect(146, 56, 28, 28); // head
+        ctx.fillRect(136, 86, 48, 64); // body
+        // Bell chime effect
+        ctx.fillStyle = '#ffdf6b';
+        ctx.fillRect(184, 34, 8, 8);
+        if (frame % 2 === 0) {
+          ctx.fillStyle = '#ff4fd8';
+          ctx.fillRect(196, 32, 6, 2);
+          ctx.fillRect(194, 42, 6, 2);
+        }
+      }
+    }
+
+    // ============================================================
+    // 6. UI RENDERING & GAMEPLAY LOGIC
+    // ============================================================
+    function showScreen(screenId) {
+      ['title-screen', 'story-screen', 'game-screen'].forEach(id => {
+        const el = document.getElementById(id);
+        if (id === screenId) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+    }
+
+    function stopTyping() {
+      if (storyState.typingTimer) {
+        clearInterval(storyState.typingTimer);
+        storyState.typingTimer = null;
+      }
+      storyState.isTyping = false;
+    }
+
+    function renderStoryScene(idx) {
+      stopTyping();
+      storyState.index = idx;
+      const scene = STORY_SCENES[idx];
+      if (!scene) {
+        enterGameplay();
+        return;
+      }
+
+      // Re-trigger fade animation
+      const frameEl = document.getElementById('story-stage-frame');
+      frameEl.classList.remove('scene-fade');
+      void frameEl.offsetWidth;
+      frameEl.classList.add('scene-fade');
+
+      document.getElementById('story-chapter').textContent = scene.chapter;
+      document.getElementById('story-speaker').textContent = scene.speaker;
+      document.getElementById('btn-story-next').textContent =
+        idx === STORY_SCENES.length - 1 ? 'เข้าสู่ร้านบาร์ ➜' : 'ถัดไป ➜';
+
+      // Progress dots
+      const dotsEl = document.getElementById('story-dots');
+      dotsEl.innerHTML = STORY_SCENES.map((_, i) =>
+        `<span class="w-2.5 h-2.5 rounded-full transition-all ${i === idx ? 'bg-[#ff4fd8] scale-125' : i < idx ? 'bg-[#2cf6ff]' : 'bg-[#4d3573]'}"></span>`
+      ).join('');
+
+      drawStoryScene(scene.sceneType, animFrame);
+
+      // Typewriter effect
+      const textEl = document.getElementById('story-text');
+      textEl.textContent = '';
+      storyState.fullText = scene.text;
+      storyState.isTyping = true;
+      let charIdx = 0;
+
+      storyState.typingTimer = setInterval(() => {
+        charIdx++;
+        textEl.textContent = storyState.fullText.slice(0, charIdx);
+        if (charIdx % 3 === 0) playTone(380 + (charIdx % 5) * 40, 0.025, 'triangle', 0.025);
+        if (charIdx >= storyState.fullText.length) {
+          stopTyping();
+        }
+      }, 28);
+    }
+
+    function advanceStory() {
+      if (storyState.isTyping) {
+        // Finish current line immediately on click
+        stopTyping();
+        document.getElementById('story-text').textContent = storyState.fullText;
+        sfx.click();
+        return;
+      }
+      sfx.click();
+      if (storyState.index < STORY_SCENES.length - 1) {
+        renderStoryScene(storyState.index + 1);
+      } else {
+        enterGameplay();
+      }
+    }
+
+    function startStory() {
+      sfx.click();
+      showScreen('story-screen');
+      renderStoryScene(0);
+    }
+
+    function enterGameplay() {
+      stopTyping();
+      sfx.serve();
+      showScreen('game-screen');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 1800);
+    }
+
+    function renderShelves() {
+      const containers = {
+        base: document.getElementById('shelf-base'),
+        mixer: document.getElementById('shelf-mixer'),
+        addon: document.getElementById('shelf-addon')
+      };
+      Object.values(containers).forEach(c => c.innerHTML = '');
+
+      INGREDIENTS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'pixel-btn bg-[#24143d] hover:bg-[#321c54] text-white p-2 rounded flex flex-col items-center justify-center gap-1 text-center';
+        btn.innerHTML = `
+          <span class="text-xl leading-none">${item.icon}</span>
+          <span class="text-[11px] font-bold leading-tight">${item.name}</span>
+          <span class="w-6 h-1.5 rounded-full" style="background:${item.color}; border:1px solid #000;"></span>
+        `;
+        btn.addEventListener('click', () => addIngredient(item));
+        containers[item.cat].appendChild(btn);
+      });
+    }
+
+    function addIngredient(item) {
+      if (state.selected.length >= MAX_INGREDIENTS) {
+        sfx.error();
+        showToast('แก้วเต็มแล้ว! (สูงสุด 5 อย่าง) กดเขย่าหรือเสิร์ฟได้เลย');
+        return;
+      }
+      state.selected.push(item);
+      state.isShaken = false;
+
+      if (item.id === 'ice') sfx.ice();
+      else sfx.pour();
+
+      // Pour animation stream
+      const stream = document.getElementById('pour-stream');
+      stream.style.background = item.color;
+      stream.classList.remove('hidden');
+      clearTimeout(stream._t);
+      stream._t = setTimeout(() => stream.classList.add('hidden'), 240);
+
+      updateMixingUI();
+    }
+
+    function updateMixingUI() {
+      const profile = computeDrinkProfile(state.selected, state.isShaken);
+      const count = state.selected.length;
+
+      document.getElementById('slot-count').textContent = `${count}/${MAX_INGREDIENTS}`;
+      const dotsEl = document.getElementById('slot-dots');
+      dotsEl.innerHTML = '';
+      for (let i = 0; i < MAX_INGREDIENTS; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'w-3 h-3 rounded-sm border border-[#140c24]';
+        dot.style.background = i < count ? state.selected[i].color : '#2e1b4a';
+        dotsEl.appendChild(dot);
+      }
+
+      document.getElementById('current-drink-name').textContent = profile.name;
+      const badge = document.getElementById('shake-badge');
+      badge.textContent = state.isShaken ? '✨ เขย่าแล้ว' : 'ยังไม่เขย่า';
+      badge.className = state.isShaken
+        ? 'text-[10px] font-bold px-2 py-0.5 rounded bg-[#ffbe3b] text-[#241300] border border-[#000]'
+        : 'text-[10px] font-bold px-2 py-0.5 rounded bg-[#362159] text-[#c7b2ed] border border-[#5f4391]';
+
+      const chipsEl = document.getElementById('current-ingredients-list');
+      if (count === 0) {
+        chipsEl.innerHTML = '<span class="text-xs text-[#8f78b8]">คลิกเลือกส่วนผสมด้านล่าง/ด้านขวาเพื่อเทลงแก้ว</span>';
+      } else {
+        chipsEl.innerHTML = state.selected.map(i =>
+          `<span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#2d1a4d] border border-[#614294] flex items-center gap-1">${i.icon} ${i.name}</span>`
+        ).join('');
+      }
+
+      // Flavor bars
+      ['sweet', 'sour', 'bitter', 'fresh'].forEach(key => {
+        document.getElementById(`val-${key}`).textContent = profile[key];
+        document.getElementById(`bar-${key}`).style.width = `${profile[key] * 10}%`;
+      });
+
+      document.getElementById('btn-dump').disabled = count === 0;
+      document.getElementById('btn-shake').disabled = count === 0;
+      document.getElementById('btn-serve').disabled = count === 0;
+    }
+
+    function nextCustomer() {
+      const cust = CUSTOMERS[Math.floor(Math.random() * CUSTOMERS.length)];
+      state.currentCustomer = cust;
+      document.getElementById('customer-name-tag').textContent = cust.name;
+      document.getElementById('customer-mood').textContent = cust.mood;
+      document.getElementById('customer-dialogue').textContent = cust.dialogue;
+      document.getElementById('customer-hints').innerHTML = cust.hints
+        .map(h => `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#24143d] text-[#2cf6ff]">#${h}</span>`)
+        .join('');
+
+      const imgEl = document.getElementById('customer-img');
+      const canvasEl = document.getElementById('customer-canvas');
+      drawPixelCustomer(canvasEl, cust);
+
+      if (cust.img) {
+        imgEl.onload = () => {
+          imgEl.classList.remove('hidden');
+          canvasEl.classList.add('hidden');
+        };
+        imgEl.onerror = () => {
+          imgEl.classList.add('hidden');
+          canvasEl.classList.remove('hidden');
+        };
+        imgEl.src = cust.img;
+      } else {
+        imgEl.classList.add('hidden');
+        canvasEl.classList.remove('hidden');
+      }
+    }
+
+    function updateStatsUI() {
+      document.getElementById('stat-coins').textContent = state.coins;
+      document.getElementById('stat-served').textContent = state.served;
+      document.getElementById('stat-day').textContent = state.day;
+      const rep = state.served >= 15 ? 'ตำนานราตรี' : state.served >= 8 ? 'บาร์เทนเดอร์มือโปร' : state.served >= 3 ? 'กำลังมาแรง' : 'มือใหม่';
+      document.getElementById('stat-rep').textContent = rep;
+    }
+
+    function calculateScore(profile, cust) {
+      let score = 60;
+      if (state.isShaken) score += 12;
+      if (state.selected.length >= 3) score += 10;
+
+      if (cust.wants.creative) {
+        score += Math.min(20, state.selected.length * 4);
+      } else {
+        if (cust.wants.sweet && profile.sweet >= cust.wants.sweet) score += 15;
+        if (cust.wants.sour && profile.sour >= cust.wants.sour) score += 15;
+        if (cust.wants.bitter && profile.bitter >= cust.wants.bitter) score += 15;
+        if (cust.wants.fresh && profile.fresh >= cust.wants.fresh) score += 15;
+        if (cust.wants.colorTag === 'blue' && state.selected.some(i => i.id === 'blue')) score += 15;
+      }
+      return Math.min(100, Math.max(40, score));
+    }
+
+    function serveDrink() {
+      if (!state.selected.length) return;
+      sfx.serve();
+
+      const profile = computeDrinkProfile(state.selected, state.isShaken);
+      const score = calculateScore(profile, state.currentCustomer);
+      const earnedCoins = Math.round(score * 0.65) + state.selected.length * 5;
+
+      state.coins += earnedCoins;
+      state.served += 1;
+      state.day = Math.floor(state.served / 4) + 1;
+      updateStatsUI();
+
+      // Check new discovery
+      const exists = state.discovered.some(r => r.signatureKey === profile.signatureKey);
+      let isNew = false;
+      if (!exists) {
+        isNew = true;
+        state.discovered.unshift({
+          signatureKey: profile.signatureKey,
+          name: profile.name,
+          color: profile.color,
+          ingredients: state.selected.map(i => ({ id: i.id, name: i.name, icon: i.icon, cat: i.cat, color: i.color })),
+          isShaken: state.isShaken
+        });
+        saveRecipes();
+      }
+
+      // Populate Result Modal
+      document.getElementById('result-new-badge').classList.toggle('hidden', !isNew);
+      document.getElementById('result-title').textContent = score >= 90 ? '🤩 เพอร์เฟกต์!' : score >= 75 ? '😊 อร่อยมาก!' : '🙂 แปลกใหม่ดี!';
+      document.getElementById('result-drink-name').textContent = `"${profile.name}"`;
+      document.getElementById('result-coins').textContent = `+${earnedCoins}`;
+      document.getElementById('result-score').textContent = `${score}%`;
+
+      const dialogues = score >= 90
+        ? '"โอ้โห! อร่อยเกินคาดเลยค่ะ สีก็สวย รสชาติก็เป๊ะมาก คืนนี้ต้องสั่งอีกแก้วแล้ว!"'
+        : score >= 75
+        ? '"ว้าว! รสชาติดีมากๆ เลยครับ กลมกล่อมสุดๆ ขอบคุณนะบาร์เทนเดอร์"'
+        : '"รสชาติแปลกใหม่ดีนะ เป็นเอกลักษณ์เฉพาะร้านจริงๆ!"';
+      document.getElementById('result-dialogue').textContent = dialogues;
+
+      drawPixelGlass(document.getElementById('result-glass-canvas'), state.selected, state.isShaken, 0);
+      document.getElementById('result-modal').classList.remove('hidden');
+    }
+
+    function openRecipes() {
+      sfx.click();
+      const list = document.getElementById('recipe-list');
+      if (state.discovered.length === 0) {
+        list.innerHTML = `<div class="col-span-full text-center py-10 text-[#b9a0e3]">ยังไม่มีสูตรที่ค้นพบ ลองเข้าไปชงเครื่องดื่มแก้วแรกของคุณเลย!</div>`;
+      } else {
+        list.innerHTML = state.discovered.map((r, idx) => `
+          <div class="bg-[#211338] border-2 border-[#5b4085] rounded-lg p-3 flex items-center gap-3">
+            <canvas id="mini-recipe-${idx}" width="64" height="72" class="pixelated w-14 h-16 bg-[#130a24] rounded border border-[#422c66] flex-shrink-0"></canvas>
+            <div class="min-w-0">
+              <div class="font-bold text-[#ffdf6b] text-sm truncate">${r.name}</div>
+              <div class="flex flex-wrap gap-1 mt-1">
+                ${r.ingredients.map(i => `<span class="text-[10px] bg-[#140c24] px-1.5 py-0.5 rounded">${i.icon} ${i.name}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `).join('');
+        state.discovered.forEach((r, idx) => {
+          const c = document.getElementById(`mini-recipe-${idx}`);
+          if (c) drawPixelGlass(c, r.ingredients, r.isShaken, 0);
+        });
+      }
+      document.getElementById('recipe-modal').classList.remove('hidden');
+    }
+
+    // ============================================================
+    // 7. ANIMATION LOOP & AMBIENT PARTICLES
+    // ============================================================
+    let animFrame = 0;
+    function startAnimations() {
+      // Ambient dust
+      const dustLayer = document.getElementById('dust-layer');
+      for (let i = 0; i < 18; i++) {
+        const d = document.createElement('div');
+        d.className = 'dust';
+        d.style.left = `${Math.random() * 100}%`;
+        d.style.animationDuration = `${8 + Math.random() * 12}s`;
+        d.style.animationDelay = `${Math.random() * 10}s`;
+        dustLayer.appendChild(d);
+      }
+
+      const titleCanvas = document.getElementById('title-glass-canvas');
+      const mainCanvas = document.getElementById('glass-canvas');
+      const titleDemoIngredients = [
+        INGREDIENTS.find(i => i.id === 'blue'),
+        INGREDIENTS.find(i => i.id === 'strawberry'),
+        INGREDIENTS.find(i => i.id === 'soda'),
+        INGREDIENTS.find(i => i.id === 'ice'),
+        INGREDIENTS.find(i => i.id === 'cherry')
+      ];
+
+      setInterval(() => {
+        animFrame++;
+        if (!document.getElementById('title-screen').classList.contains('hidden')) {
+          drawPixelGlass(titleCanvas, titleDemoIngredients, true, animFrame);
+        }
+        if (!document.getElementById('story-screen').classList.contains('hidden')) {
+          const curScene = STORY_SCENES[storyState.index];
+          if (curScene) drawStoryScene(curScene.sceneType, animFrame);
+        }
+        if (!document.getElementById('game-screen').classList.contains('hidden')) {
+          drawPixelGlass(mainCanvas, state.selected, state.isShaken, animFrame);
+        }
+      }, 160);
+    }
+
+    // ============================================================
+    // 8. INITIALIZATION & EVENT LISTENERS
+    // ============================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      saveRecipes();
+      renderShelves();
+      updateStatsUI();
+      updateMixingUI();
+      nextCustomer();
+      startAnimations();
+
+      // Screen navigation: Title -> Story Cutscene -> Gameplay
+      document.getElementById('btn-start-game').addEventListener('click', startStory);
+
+      document.getElementById('btn-skip-story').addEventListener('click', (e) => {
+        e.stopPropagation();
+        enterGameplay();
+      });
+
+      document.getElementById('btn-story-home').addEventListener('click', (e) => {
+        e.stopPropagation();
+        stopTyping();
+        sfx.click();
+        showScreen('title-screen');
+      });
+
+      document.getElementById('btn-story-next').addEventListener('click', (e) => {
+        e.stopPropagation();
+        advanceStory();
+      });
+
+      document.getElementById('story-dialogue-box').addEventListener('click', advanceStory);
+
+      document.getElementById('btn-back-home').addEventListener('click', () => {
+        sfx.click();
+        showScreen('title-screen');
+      });
+
+      // Sound toggles
+      document.getElementById('title-sound-btn').addEventListener('click', toggleSound);
+      document.getElementById('game-sound-btn').addEventListener('click', toggleSound);
+
+      // Mixing controls
+      document.getElementById('btn-dump').addEventListener('click', () => {
+        sfx.dump();
+        state.selected = [];
+        state.isShaken = false;
+        updateMixingUI();
+        showToast('เททิ้งแล้ว เริ่มชงแก้วใหม่ได้เลย');
+      });
+
+      document.getElementById('btn-shake').addEventListener('click', () => {
+        if (!state.selected.length) return;
+        sfx.shake();
+        const wrap = document.getElementById('glass-wrapper');
+        wrap.classList.remove('shaking');
+        void wrap.offsetWidth;
+        wrap.classList.add('shaking');
+        setTimeout(() => {
+          state.isShaken = true;
+          updateMixingUI();
+          showToast('✨ เขย่าผสมเข้ากันแล้ว!');
+        }, 300);
+      });
+
+      document.getElementById('btn-serve').addEventListener('click', serveDrink);
+
+      document.getElementById('btn-next-customer').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('result-modal').classList.add('hidden');
+        state.selected = [];
+        state.isShaken = false;
+        updateMixingUI();
+        nextCustomer();
+      });
+
+      // Modals
+      document.getElementById('btn-open-recipes-title').addEventListener('click', openRecipes);
+      document.getElementById('btn-open-recipes-game').addEventListener('click', openRecipes);
+      document.getElementById('btn-close-recipes').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('recipe-modal').classList.add('hidden');
+      });
+
+      document.getElementById('btn-how-to-play').addEventListener('click', () => {
+        sfx.click();
+        document.getElementById('howto-modal').classList.remove('hidden');
+      });
+      const closeHowto = () => {
+        sfx.click();
+        document.getElementById('howto-modal').classList.add('hidden');
+      };
+      document.getElementById('btn-close-howto').addEventListener('click', closeHowto);
+      document.getElementById('btn-close-howto-2').addEventListener('click', closeHowto);
+    });
+  </script>
+</body>
+</html>
